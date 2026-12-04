@@ -1,143 +1,28 @@
 {
   "users": [
-    {
-      "id": "u1",
-      "email": "customer@smartbank.test",
-      "password": "pass123",
-      "role": "customer",
-      "customerId": "c1",
-      "name": "Aarav Sharma"
-    },
-    {
-      "id": "u2",
-      "email": "staff@smartbank.test",
-      "password": "admin123",
-      "role": "staff",
-      "name": "Priya Nair"
-    }
+    { "id": "u1", "email": "customer@smartbank.test", "password": "pass123", "role": "customer", "customerId": "c1", "name": "Aarav Sharma" },
+    { "id": "u2", "email": "staff@smartbank.test", "password": "admin123", "role": "staff", "name": "Priya Nair" }
+  ],
+  "customers": [
+    { "id": "c1", "fullName": "Aarav Sharma", "email": "customer@smartbank.test", "phone": "+91-90000-11111", "segment": "Retail Banking" }
   ],
   "accounts": [
-    {
-      "id": "acc1",
-      "customerId": "c1",
-      "accountNumber": "SB-00192834",
-      "type": "Savings",
-      "balance": 124500,
-      "status": "Active"
-    },
-    {
-      "id": "acc2",
-      "customerId": "c1",
-      "accountNumber": "SB-00984112",
-      "type": "Current",
-      "balance": 45200,
-      "status": "Active"
-    }
+    { "id": "acc1", "customerId": "c1", "accountNumber": "SB-00192834", "type": "Savings", "balance": 124500, "status": "Active" },
+    { "id": "acc2", "customerId": "c1", "accountNumber": "SB-00984112", "type": "Current", "balance": 45200, "status": "Active" }
   ],
   "transactions": [
-    {
-      "id": "t1",
-      "accountId": "acc1",
-      "date": "2026-11-28",
-      "description": "Salary Credit - TechCorp",
-      "category": "Income",
-      "type": "Credit",
-      "amount": 85000
-    },
-    {
-      "id": "t2",
-      "accountId": "acc1",
-      "date": "2026-12-01",
-      "description": "Metro Mart Groceries",
-      "category": "Shopping",
-      "type": "Debit",
-      "amount": 3200
-    }
+    { "id": "t1", "accountId": "acc1", "date": "2026-11-28", "description": "Salary Credit - TechCorp", "category": "Income", "type": "Credit", "amount": 85000 },
+    { "id": "t2", "accountId": "acc1", "date": "2026-12-01", "description": "Metro Mart Groceries", "category": "Shopping", "type": "Debit", "amount": 3200 },
+    { "id": "t3", "accountId": "acc1", "date": "2026-12-02", "description": "City Electricity Board", "category": "Utilities", "type": "Debit", "amount": 1850 },
+    { "id": "t4", "accountId": "acc1", "date": "2026-12-03", "description": "Freelance Consulting", "category": "Income", "type": "Credit", "amount": 15000 },
+    { "id": "t5", "accountId": "acc1", "date": "2026-12-03", "description": "Bookstore Purchase", "category": "Shopping", "type": "Debit", "amount": 950 },
+    { "id": "t6", "accountId": "acc2", "date": "2026-12-04", "description": "Cloud Hosting Subscription", "category": "Utilities", "type": "Debit", "amount": 2400 }
   ],
   "loanApplications": [
-    {
-      "id": "l1",
-      "customerId": "c1",
-      "amount": 300000,
-      "tenureMonths": 24,
-      "interestRate": 10.5,
-      "emi": 13913,
-      "status": "Eligible"
-    },
-    {
-      "customerId": "c1",
-      "amount": 1000000,
-      "tenureMonths": 24,
-      "interestRate": 10.5,
-      "emi": 46376,
-      "status": "Eligible",
-      "id": "WrWKGrnTHf8"
-    },
-    {
-      "customerId": "c1",
-      "amount": 1000000,
-      "tenureMonths": 24,
-      "interestRate": 10.5,
-      "emi": 46376,
-      "status": "Not Eligible",
-      "id": "lw8E9kkFmpA"
-    },
-    {
-      "customerId": "c1",
-      "amount": 100000,
-      "tenureMonths": 24,
-      "interestRate": 10.5,
-      "emi": 4638,
-      "status": "Not Eligible",
-      "id": "9k7r_WloXwE"
-    },
-    {
-      "customerId": "c1",
-      "amount": 10000,
-      "tenureMonths": 24,
-      "interestRate": 10.5,
-      "emi": 464,
-      "status": "Not Eligible",
-      "id": "rQ_q_GktpXU"
-    },
-    {
-      "customerId": "c1",
-      "amount": 10000,
-      "tenureMonths": 24,
-      "interestRate": 10.5,
-      "emi": 464,
-      "status": "Not Eligible",
-      "id": "YMUDZ8zod5Q"
-    },
-    {
-      "customerId": "c1",
-      "amount": 3000000,
-      "tenureMonths": 24,
-      "interestRate": 10.5,
-      "emi": 139128,
-      "status": "Eligible",
-      "id": "70fTJaD4fJQ"
-    }
+    { "id": "l1", "customerId": "c1", "amount": 300000, "tenureMonths": 24, "interestRate": 10.5, "emi": 13913, "status": "Eligible" }
   ],
   "serviceRequests": [
-    {
-      "id": "sr1",
-      "customerId": "c1",
-      "customerName": "Aarav Sharma",
-      "category": "Cheque Book",
-      "description": "Requesting 25-leaf cheque book for Savings account",
-      "status": "Resolved",
-      "createdAt": "2026-12-02"
-    },
-    {
-      "customerId": "c1",
-      "customerName": "Aarav Sharma",
-      "category": "Card Issue",
-      "description": "Requesting a Debit card",
-      "status": "In Review",
-      "createdAt": "2026-12-04",
-      "id": "5_6j6InMXuQ"
-    }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+    { "id": "sr1", "customerId": "c1", "customerName": "Aarav Sharma", "category": "Cheque Book", "description": "Requesting 25-leaf cheque book for Savings account", "status": "In Review", "createdAt": "2026-12-02" },
+    { "id": "sr2", "customerId": "c1", "customerName": "Aarav Sharma", "category": "Card Issue", "description": "Enable international contactless payments on debit card", "status": "New", "createdAt": "2026-12-03" }
+  ]
 }
