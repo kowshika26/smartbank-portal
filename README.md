@@ -1,5 +1,6 @@
 # SmartBank Customer Service and Loan Eligibility Portal
 
+**Live Demo:** https://smartbank-portal-navy.vercel.app
 A responsive, role-based BFSI (Banking, Financial Services, and Insurance) web application built with **React**, **Vite**, **React Router**, **Recharts**, and **JSON Server**. Designed as an educational prototype demonstrating customer banking workflows, rule-based loan EMI estimation, and staff service-request operations using fictional data.
 
 ## Demo Credentials
