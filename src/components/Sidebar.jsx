@@ -20,18 +20,20 @@ export default function Sidebar() {
   const links = user.role === 'staff' ? staffLinks : customerLinks;
 
   return (
-    <aside className="sidebar" aria-label="Main Navigation">
+    <aside className="sidebar" aria-label="Primary navigation">
       <p className="sidebar-label">Your workspace</p>
-      {links.map((link) => (
-        <NavLink
-          key={link.to}
-          to={link.to}
-          className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-        >
-          <span className="nav-link-mark" aria-hidden="true" />
-          {link.label}
-        </NavLink>
-      ))}
+      <nav className="sidebar-links" aria-label="Banking services">
+        {links.map((link) => (
+          <NavLink
+            key={link.to}
+            to={link.to}
+            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+          >
+            <span className="nav-link-mark" aria-hidden="true" />
+            {link.label}
+          </NavLink>
+        ))}
+      </nav>
       <p className="sidebar-footer">Fictional demo portal</p>
     </aside>
   );

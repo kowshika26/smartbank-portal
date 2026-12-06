@@ -1,4 +1,4 @@
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
+import { BarChart, Bar, Cell, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 
 export default function CashFlowChart({ transactions }) {
   const totalCredit = transactions
@@ -15,16 +15,22 @@ export default function CashFlowChart({ transactions }) {
   ];
 
   return (
-    <div className="card" style={{ marginBottom: '1.5rem' }}>
-      <h2 style={{ marginBottom: '0.75rem' }}>Account Insights: Credits vs. Debits (₹)</h2>
-      <div style={{ width: '100%', height: 220 }}>
+    <div className="card cashflow-card">
+      <div className="section-heading">
+        <h2>Cash flow</h2>
+        <span className="section-note">Credits and debits · ₹</span>
+      </div>
+      <div className="cashflow-chart">
         <ResponsiveContainer>
           <BarChart data={data} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#dce4f0" />
             <XAxis dataKey="name" />
             <YAxis />
             <Tooltip formatter={(value) => `₹${Number(value).toLocaleString('en-IN')}`} />
-            <Bar dataKey="amount" fill="#355efc" radius={[6, 6, 0, 0]} />
+            <Bar dataKey="amount" radius={[6, 6, 0, 0]}>
+              <Cell fill="#34d399" />
+              <Cell fill="#38bdf8" />
+            </Bar>
           </BarChart>
         </ResponsiveContainer>
       </div>

@@ -21,12 +21,8 @@ export default function Navbar() {
       </div>
       {user && (
         <div className="navbar-user">
-          <span className="user-avatar" aria-hidden="true">{user.name?.charAt(0)}</span>
-          <span className="user-details">
-            <span>{user.name}</span>
-            <span className="user-role">{user.role}</span>
-          </span>
-          <button className="btn btn-danger" onClick={handleLogout}>
+          <span className="navbar-user-name">{user.name}</span>
+          <button type="button" className="btn btn-danger" onClick={handleLogout}>
             Log out
           </button>
         </div>

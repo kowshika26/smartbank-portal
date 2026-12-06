@@ -188,9 +188,7 @@ export default function LoanEligibilityPage() {
                 </div>
               )}
 
-              <p style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '1rem' }}>
-                *Indicative figures only for educational simulation. Final sanction is subject to formal verification.
-              </p>
+              
             </div>
           )}
         </div>

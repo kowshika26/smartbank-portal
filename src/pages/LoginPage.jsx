@@ -43,9 +43,9 @@ export default function LoginPage() {
         </div>
 
         <div className="login-story-content">
-          <h1 id="login-story-heading">Your banking, in clear view.</h1>
+          <h1 id="login-story-heading">A clearer view of everyday banking.</h1>
           <p className="login-story-copy">
-            Review accounts, follow recent activity, and manage everyday service requests from one place.
+            Review accounts, follow recent activity, and manage service requests in one focused workspace.
           </p>
           <ul className="login-feature-list" aria-label="Portal features">
             <li>Accounts</li>
@@ -53,29 +53,61 @@ export default function LoginPage() {
             <li>Service requests</li>
           </ul>
 
+          <div className="login-trust-badges" aria-label="Portal information">
+            <span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 2.5 16 5v4.3c0 3.8-2.5 6.4-6 8.2-3.5-1.8-6-4.4-6-8.2V5l6-2.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                <path d="m7.4 9.8 1.7 1.7 3.6-3.7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Role-based demo access
+            </span>
+            <span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M3 5.5h14M5.2 3.5v4M14.8 3.5v4M4.5 9h11v7.5h-11V9Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M7.2 12.5h5.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+              Fictional sample data
+            </span>
+            <span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 3.5h12v13H4zM7 7h6M7 10h6M7 13h3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Educational prototype
+            </span>
+          </div>
+
           <div className="portfolio-preview">
             <div className="portfolio-preview-head">
-              <span className="portfolio-preview-title">A clearer account overview</span>
-              
+              <span className="portfolio-preview-title">Sample portfolio snapshot</span>
+              <span className="portfolio-preview-label">Illustrative customer data</span>
             </div>
             <svg className="portfolio-figure" viewBox="0 0 520 132" fill="none" role="img" aria-label="Illustrative account activity chart">
               <path d="M1 106.5H519" stroke="rgba(226,234,222,.18)" />
               <path d="M1 70.5H519" stroke="rgba(226,234,222,.12)" strokeDasharray="3 7" />
               <path d="M1 34.5H519" stroke="rgba(226,234,222,.12)" strokeDasharray="3 7" />
               <path d="M1 101C43 98 50 79 92 83C134 87 152 51 193 58C234 65 247 74 291 55C335 36 351 47 390 35C429 23 456 32 519 12V132H1V101Z" fill="url(#activity-fill)" />
-              <path d="M1 101C43 98 50 79 92 83C134 87 152 51 193 58C234 65 247 74 291 55C335 36 351 47 390 35C429 23 456 32 519 12" stroke="#b8d39e" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="390" cy="35" r="4.5" fill="#e1c47f" stroke="#14251f" strokeWidth="2" />
+              <path d="M1 101C43 98 50 79 92 83C134 87 152 51 193 58C234 65 247 74 291 55C335 36 351 47 390 35C429 23 456 32 519 12" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="390" cy="35" r="4.5" fill="#10b981" stroke="#111827" strokeWidth="2" />
               <defs>
                 <linearGradient id="activity-fill" x1="260" y1="12" x2="260" y2="132" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#b8d39e" stopOpacity=".2" />
-                  <stop offset="1" stopColor="#b8d39e" stopOpacity="0" />
+                  <stop stopColor="#38bdf8" stopOpacity=".2" />
+                  <stop offset="1" stopColor="#38bdf8" stopOpacity="0" />
                 </linearGradient>
               </defs>
             </svg>
-            <div className="portfolio-summary" aria-hidden="true">
-              <span>Account overview</span>
-              <span>Recent activity</span>
-              <span>Support status</span>
+            <div className="portfolio-summary">
+              <span>
+                <small>Sample balance</small>
+                <strong>₹1,69,700</strong>
+              </span>
+              <span>
+                <small>Active accounts</small>
+                <strong>02</strong>
+              </span>
+              <span>
+                <small>Open requests</small>
+                <strong>02</strong>
+              </span>
             </div>
           </div>
         </div>
