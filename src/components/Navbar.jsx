@@ -22,7 +22,17 @@ export default function Navbar() {
       {user && (
         <div className="navbar-user">
           <span className="navbar-user-name">{user.name}</span>
-          <button type="button" className="btn btn-danger" onClick={handleLogout}>
+          <button
+            type="button"
+            className="btn"
+            onClick={handleLogout}
+            style={{
+              backgroundColor: 'rgba(56, 189, 248, 0.14)',
+              color: '#38BDF8',
+              border: '1px solid rgba(56, 189, 248, 0.38)',
+              fontWeight: 600,
+            }}
+          >
             Log out
           </button>
         </div>
