@@ -102,6 +102,11 @@ export const api = {
       method: 'PATCH',
       body: JSON.stringify(updates),
     }),
+  updateRequestStatus: (id, status) =>
+    request(`/serviceRequests/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(typeof status === 'string' ? { status } : status),
+    }),
   saveLoanApplication: (application) =>
     request('/loanApplications', {
       method: 'POST',
