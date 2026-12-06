@@ -15,8 +15,8 @@ export default function Navbar() {
       <div className="navbar-brand">SmartBank BFSI Portal</div>
       {user && (
         <div className="navbar-user">
-          <span>{user.name}</span>
-          <span className="role-pill">{user.role}</span>
+          <span>{user.name }</span>
+      
           <button className="btn btn-danger" style={{ padding: '0.35rem 0.75rem' }} onClick={handleLogout}>
             Logout
           </button>
