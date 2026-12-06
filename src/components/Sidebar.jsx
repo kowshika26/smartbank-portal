@@ -21,15 +21,18 @@ export default function Sidebar() {
 
   return (
     <aside className="sidebar" aria-label="Main Navigation">
+      <p className="sidebar-label">Your workspace</p>
       {links.map((link) => (
         <NavLink
           key={link.to}
           to={link.to}
           className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
         >
+          <span className="nav-link-mark" aria-hidden="true" />
           {link.label}
         </NavLink>
       ))}
+      <p className="sidebar-footer">Fictional demo portal</p>
     </aside>
   );
 }

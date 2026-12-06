@@ -12,13 +12,22 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <div className="navbar-brand">SmartBank BFSI Portal</div>
+      <div className="navbar-brand">
+        <span className="brand-mark" aria-hidden="true">SB</span>
+        <span className="brand-name">
+          SmartBank
+          <span className="brand-divider">BFSI PORTAL</span>
+        </span>
+      </div>
       {user && (
         <div className="navbar-user">
-          <span>{user.name }</span>
-      
-          <button className="btn btn-danger" style={{ padding: '0.35rem 0.75rem' }} onClick={handleLogout}>
-            Logout
+          <span className="user-avatar" aria-hidden="true">{user.name?.charAt(0)}</span>
+          <span className="user-details">
+            <span>{user.name}</span>
+            <span className="user-role">{user.role}</span>
+          </span>
+          <button className="btn btn-danger" onClick={handleLogout}>
+            Log out
           </button>
         </div>
       )}

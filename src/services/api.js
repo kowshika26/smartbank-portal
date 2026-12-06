@@ -4,12 +4,14 @@ const STORAGE_KEY = 'smartbank_db_v1';
 
 function getDb() {
   const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved) {
-    return JSON.parse(saved);
+  const db = saved ? JSON.parse(saved) : structuredClone(initialDb);
+  if (!db.loanApplications) {
+    db.loanApplications = [];
   }
-  const cloned = structuredClone(initialDb);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(cloned));
-  return cloned;
+  if (!saved) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  }
+  return db;
 }
 
 function saveDb(db) {
@@ -100,4 +102,10 @@ export const api = {
       method: 'PATCH',
       body: JSON.stringify(updates),
     }),
+  saveLoanApplication: (application) =>
+    request('/loanApplications', {
+      method: 'POST',
+      body: JSON.stringify(application),
+    }),
+  getLoanApplications: () => request('/loanApplications'),
 };

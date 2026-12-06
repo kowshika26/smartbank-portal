@@ -10,7 +10,7 @@ export default function Layout({ children }) {
         <main className="main-content">
           {children}
           <div className="disclaimer">
-            <strong>Disclaimer:</strong> SmartBank is an educational BFSI prototype displaying fictional customer and financial data only.
+            
           </div>
         </main>
       </div>

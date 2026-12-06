@@ -45,8 +45,10 @@ export default function CustomerDashboard() {
   return (
     <Layout>
       <div className="page-header">
-        <h1>Welcome back, {user.name}</h1>
-        <p>Overview of your accounts, recent activity, and service requests.</p>
+        <div>
+          <h1>Welcome back, {user.name}</h1>
+          <p>Overview of your accounts, recent activity, and service requests.</p>
+        </div>
       </div>
 
       <ErrorBanner message={error} />
@@ -55,20 +57,20 @@ export default function CustomerDashboard() {
         <LoadingSpinner />
       ) : (
         <>
-          <div className="grid-3">
+          <div className="grid-3 overview-stat-grid">
             <StatCard title="Available Balance" value={`₹${totalBalance.toLocaleString('en-IN')}`} subtitle={`Across ${accounts.length} active accounts`} />
             <StatCard title="Active Service Requests" value={openRequests} subtitle={`${requests.length} total requests raised`} />
             <StatCard title="Pre-Approved Offer" value="₹5,00,000" subtitle="Check instant loan eligibility" />
           </div>
 
-          <div className="card" style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-            <div>
+          <div className="card quick-actions">
+            <div className="quick-actions-copy">
               <strong>Quick Actions</strong>
-              <p style={{ fontSize: '0.85rem', color: '#64748b' }}>Estimate monthly EMI or raise a banking support ticket.</p>
+              <p>Estimate monthly EMI or raise a banking support ticket.</p>
             </div>
-            <div style={{ display: 'flex', gap: '0.75rem' }}>
-              <Link to="/loan-eligibility" className="btn btn-primary" style={{ textDecoration: 'none' }}>Check Loan Eligibility</Link>
-              <Link to="/service-requests" className="btn btn-secondary" style={{ textDecoration: 'none' }}>Raise Service Request</Link>
+            <div className="quick-actions-links">
+              <Link to="/loan-eligibility" className="btn btn-primary">Check Loan Eligibility</Link>
+              <Link to="/service-requests" className="btn btn-secondary">Raise Service Request</Link>
             </div>
           </div>
 
@@ -76,7 +78,10 @@ export default function CustomerDashboard() {
 
           <div className="grid-2">
             <div className="card">
-              <h2 style={{ marginBottom: '1rem' }}>Recent Transactions</h2>
+              <div className="section-heading">
+                <h2>Recent Transactions</h2>
+                <span className="section-note">Latest account activity</span>
+              </div>
               <div className="table-wrapper">
                 <table>
                   <thead>
@@ -102,19 +107,24 @@ export default function CustomerDashboard() {
             </div>
 
             <div className="card">
-              <h2 style={{ marginBottom: '1rem' }}>Service Request Alerts</h2>
+              <div className="section-heading">
+                <h2>Service Request Alerts</h2>
+                <span className="section-note">{requests.length} total</span>
+              </div>
               {requests.length === 0 ? (
-                <p style={{ color: '#64748b' }}>No service requests found.</p>
+                <p className="request-description">No service requests found.</p>
               ) : (
-                requests.map((req) => (
-                  <div key={req.id} style={{ padding: '0.75rem 0', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div>
-                      <strong>{req.category}</strong>
-                      <div style={{ fontSize: '0.82rem', color: '#64748b' }}>{req.description}</div>
+                <div className="request-list">
+                  {requests.map((req) => (
+                    <div key={req.id} className="request-item">
+                      <div>
+                        <strong>{req.category}</strong>
+                        <div className="request-description">{req.description}</div>
+                      </div>
+                      <StatusBadge status={req.status} />
                     </div>
-                    <StatusBadge status={req.status} />
-                  </div>
-                ))
+                  ))}
+                </div>
               )}
             </div>
           </div>
