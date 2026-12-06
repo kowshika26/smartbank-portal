@@ -73,7 +73,7 @@ export default function ServiceRequestsPage() {
 
       <div className="grid-2">
         <div className="card">
-          <h2 style={{ fontSize: '1.1rem', marginBottom: '1rem' }}>Raise New Request</h2>
+          <h2 style={{ marginBottom: '1rem' }}>Raise New Request</h2>
           <form onSubmit={handleSubmit} noValidate>
             <div className="form-group">
               <label htmlFor="sr-category">Request Type</label>
@@ -103,7 +103,7 @@ export default function ServiceRequestsPage() {
         </div>
 
         <div className="card">
-          <h2 style={{ fontSize: '1.1rem', marginBottom: '1rem' }}>My Request History & Timeline</h2>
+          <h2 style={{ marginBottom: '1rem' }}>My Request History & Timeline</h2>
           {loading ? (
             <LoadingSpinner />
           ) : requests.length === 0 ? (

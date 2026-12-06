@@ -16,15 +16,15 @@ export default function CashFlowChart({ transactions }) {
 
   return (
     <div className="card" style={{ marginBottom: '1.5rem' }}>
-      <h2 style={{ fontSize: '1.1rem', marginBottom: '0.75rem' }}>Account Insights: Credits vs. Debits (₹)</h2>
+      <h2 style={{ marginBottom: '0.75rem' }}>Account Insights: Credits vs. Debits (₹)</h2>
       <div style={{ width: '100%', height: 220 }}>
         <ResponsiveContainer>
           <BarChart data={data} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#dce4f0" />
             <XAxis dataKey="name" />
             <YAxis />
             <Tooltip formatter={(value) => `₹${Number(value).toLocaleString('en-IN')}`} />
-            <Bar dataKey="amount" fill="#0284c7" radius={[6, 6, 0, 0]} />
+            <Bar dataKey="amount" fill="#355efc" radius={[6, 6, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

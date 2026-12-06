@@ -63,7 +63,7 @@ export default function StaffConsole() {
 
       <div className="card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
-          <h2 style={{ fontSize: '1.1rem' }}>Customer Service Queue</h2>
+          <h2>Customer Service Queue</h2>
           <div>
             <label htmlFor="staff-filter" style={{ marginRight: '0.5rem', fontSize: '0.85rem', fontWeight: 600 }}>Filter Status:</label>
             <select

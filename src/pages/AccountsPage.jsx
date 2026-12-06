@@ -40,7 +40,7 @@ export default function AccountsPage() {
           </div>
 
           <div className="card">
-            <h2 style={{ fontSize: '1.05rem', marginBottom: '0.5rem' }}>Account Statements</h2>
+            <h2 style={{ marginBottom: '0.5rem' }}>Account Statements</h2>
             <p style={{ fontSize: '0.9rem', color: '#64748b', marginBottom: '1rem' }}>
               Need a detailed ledger or downloadable CSV statement? Open the Transactions module.
             </p>

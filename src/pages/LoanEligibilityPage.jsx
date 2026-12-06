@@ -162,7 +162,7 @@ export default function LoanEligibilityPage() {
         </div>
 
         <div className="card">
-          <h2 style={{ fontSize: '1.15rem', marginBottom: '1rem' }}>Assessment Result</h2>
+          <h2 style={{ marginBottom: '1rem' }}>Assessment Result</h2>
           {!result ? (
             <p style={{ color: '#64748b' }}>Fill in your financial details on the left and submit to view estimated EMI and eligibility status.</p>
           ) : (

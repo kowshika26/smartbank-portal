@@ -76,7 +76,7 @@ export default function CustomerDashboard() {
 
           <div className="grid-2">
             <div className="card">
-              <h2 style={{ fontSize: '1.1rem', marginBottom: '1rem' }}>Recent Transactions</h2>
+              <h2 style={{ marginBottom: '1rem' }}>Recent Transactions</h2>
               <div className="table-wrapper">
                 <table>
                   <thead>
@@ -102,7 +102,7 @@ export default function CustomerDashboard() {
             </div>
 
             <div className="card">
-              <h2 style={{ fontSize: '1.1rem', marginBottom: '1rem' }}>Service Request Alerts</h2>
+              <h2 style={{ marginBottom: '1rem' }}>Service Request Alerts</h2>
               {requests.length === 0 ? (
                 <p style={{ color: '#64748b' }}>No service requests found.</p>
               ) : (

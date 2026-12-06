@@ -32,10 +32,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
-      <div className="card" style={{ maxWidth: '420px', width: '100%' }}>
-        <h1 style={{ fontSize: '1.4rem', marginBottom: '0.25rem', color: '#0f172a' }}>SmartBank Portal</h1>
-        <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '1.25rem' }}>
+    <div className="login-page">
+      <div className="card login-card">
+        <h1>SmartBank Portal</h1>
+        <p className="login-intro">
           Sign in to access Customer Services or Staff Operations
         </p>
 
@@ -69,13 +69,13 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0' }}>
-          <p style={{ fontSize: '0.8rem', color: '#64748b', marginBottom: '0.5rem' }}>Quick Demo Credentials:</p>
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
+        <div className="login-demo">
+          <p className="login-demo-title">Quick Demo Credentials:</p>
+          <div className="login-demo-actions">
             <button
               type="button"
               className="btn btn-secondary"
-              style={{ flex: 1, fontSize: '0.8rem' }}
+              style={{ flex: 1 }}
               onClick={() => { setEmail('customer@smartbank.test'); setPassword('pass123'); }}
             >
               Fill Customer
@@ -83,7 +83,7 @@ export default function LoginPage() {
             <button
               type="button"
               className="btn btn-secondary"
-              style={{ flex: 1, fontSize: '0.8rem' }}
+              style={{ flex: 1 }}
               onClick={() => { setEmail('staff@smartbank.test'); setPassword('admin123'); }}
             >
               Fill Staff
