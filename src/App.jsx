@@ -1,7 +1,16 @@
+/**
+ * FILE PURPOSE:
+ * Acts as the central traffic controller ("router") for the entire SmartBank portal.
+ * It wraps every screen in the shared login session (AuthProvider), maps each
+ * web address (URL path) to its matching page component, and guards private
+ * Customer and Staff pages using ProtectedRoute.
+ */
+
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 
+// Import all customer-facing, staff-facing, and fallback screens
 import LoginPage from './pages/LoginPage';
 import CustomerDashboard from './pages/CustomerDashboard';
 import AccountsPage from './pages/AccountsPage';
@@ -13,12 +22,16 @@ import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
   return (
+    // Share the logged-in user's session state across every screen in the portal
     <AuthProvider>
+      {/* Enable browser URL navigation without full page reloads */}
       <BrowserRouter>
         <Routes>
+          {/* Default root path automatically redirects visitors to the Sign-In screen */}
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<LoginPage />} />
 
+          {/* Customer-Only Routes: ProtectedRoute blocks unauthenticated users and Staff roles */}
           <Route
             path="/dashboard"
             element={
@@ -59,6 +72,8 @@ export default function App() {
               </ProtectedRoute>
             }
           />
+
+          {/* Staff-Only Route: ProtectedRoute blocks Customers from opening the Operations Console */}
           <Route
             path="/staff-console"
             element={
@@ -68,6 +83,7 @@ export default function App() {
             }
           />
 
+          {/* Catch-all fallback for any unrecognized URL path */}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>

@@ -1,3 +1,11 @@
+/**
+ * FILE PURPOSE:
+ * Renders the "Transactions Ledger" screen where customers can browse their
+ * deposits and withdrawals, narrow them down using keyword, type, category,
+ * and date filters, step through pages 4 rows at a time, and export the
+ * filtered list as a downloadable CSV spreadsheet statement.
+ */
+
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import Layout from '../components/Layout';
@@ -7,6 +15,7 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorBanner from '../components/ErrorBanner';
 
 export default function TransactionsPage() {
+  // Store all transactions loaded from storage, active search/filter values, current page, and status
   const [transactions, setTransactions] = useState([]);
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState('All');
@@ -16,8 +25,10 @@ export default function TransactionsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  // Show 4 transaction rows per page so the table stays clean and scannable
   const pageSize = 4;
 
+  // Fetch all transaction records from browser storage when this screen first opens
   useEffect(() => {
     api.getTransactions()
       .then(setTransactions)
@@ -25,6 +36,7 @@ export default function TransactionsPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  // Keep only the transactions that match all 4 active filters (keyword, Credit/Debit, category, and date)
   const filtered = transactions.filter((tx) => {
     const matchesSearch = tx.description.toLowerCase().includes(search.toLowerCase());
     const matchesType = typeFilter === 'All' || tx.type === typeFilter;
@@ -33,9 +45,11 @@ export default function TransactionsPage() {
     return matchesSearch && matchesType && matchesCategory && matchesDate;
   });
 
+  // Calculate how many total pages are needed and slice out just the 4 rows for the active page
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const paginated = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
+  // Build a comma-separated (CSV) text file from the filtered rows and trigger a browser download
   const downloadCSV = () => {
     const headers = ['Date,Description,Category,Type,Amount'];
     const rows = filtered.map((t) => `${t.date},"${t.description}",${t.category},${t.type},${t.amount}`);
@@ -45,11 +59,13 @@ export default function TransactionsPage() {
     a.href = url;
     a.download = 'SmartBank_Mock_Statement.csv';
     a.click();
+    // Clean up the temporary in-memory download link once clicked
     URL.revokeObjectURL(url);
   };
 
   return (
     <Layout>
+      {/* Top Page Title and CSV Export Button */}
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <h1>Transactions Ledger</h1>
@@ -60,8 +76,10 @@ export default function TransactionsPage() {
         </button>
       </div>
 
+      {/* Show a red alert banner if loading the transactions fails */}
       <ErrorBanner message={error} />
 
+      {/* Filter Controls Card: Keyword search, Credit/Debit dropdown, Category dropdown, and Date picker */}
       <div className="card" style={{ marginBottom: '1.25rem' }}>
         <div className="grid-3" style={{ marginBottom: 0 }}>
           <div>
@@ -72,6 +90,7 @@ export default function TransactionsPage() {
               className="form-control"
               placeholder="e.g. Salary, Groceries..."
               value={search}
+              // Reset back to page 1 whenever the user changes a filter so they never land on an empty page
               onChange={(e) => { setSearch(e.target.value); setCurrentPage(1); }}
             />
           </div>
@@ -118,6 +137,7 @@ export default function TransactionsPage() {
         </div>
       </div>
 
+      {/* Show a spinner while fetching data, otherwise render the paginated ledger table */}
       {loading ? (
         <LoadingSpinner />
       ) : (
@@ -139,6 +159,7 @@ export default function TransactionsPage() {
                   </tr>
                 </thead>
                 <tbody>
+                  {/* Render each transaction row for the current page */}
                   {paginated.map((tx) => (
                     <tr key={tx.id}>
                       <td>{tx.date}</td>
@@ -153,6 +174,7 @@ export default function TransactionsPage() {
             </div>
           )}
 
+          {/* Page navigation bar (Previous / Page Numbers / Next) */}
           <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
         </div>
       )}

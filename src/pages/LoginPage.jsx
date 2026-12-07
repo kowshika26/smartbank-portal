@@ -1,20 +1,35 @@
+/**
+ * FILE PURPOSE:
+ * Renders the sign-in screen ("Login Page") for the SmartBank portal.
+ * On the left, it introduces the portal with sample portfolio highlights;
+ * on the right, it provides a login form plus one-click demo buttons that
+ * automatically fill in sample Customer or Bank Staff credentials and send
+ * each user to their matching workspace after signing in.
+ */
+
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import ErrorBanner from '../components/ErrorBanner';
 
 export default function LoginPage() {
+  // Store the email and password typed into the form (pre-filled with demo customer credentials)
   const [email, setEmail] = useState('customer@smartbank.test');
   const [password, setPassword] = useState('pass123');
+  // Store any login error message and whether the sign-in request is currently running
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Get the shared login function from AuthContext and the router helper to switch pages
   const { login } = useAuth();
   const navigate = useNavigate();
 
+  // Runs when the user clicks "Sign in"
   const handleSubmit = async (e) => {
-    e.preventDefault();
+    e.preventDefault(); // Stop the browser from reloading the entire page on form submit
     setError('');
+
+    // Basic check to make sure neither the email nor password field was left blank
     if (!email.trim() || !password.trim()) {
       setError('Both email and password are required.');
       return;
@@ -22,7 +37,9 @@ export default function LoginPage() {
 
     try {
       setLoading(true);
+      // Verify the credentials via AuthContext and retrieve the signed-in user's profile
       const user = await login(email, password);
+      // Send bank staff members to the Staff Operations Console and customers to their Dashboard
       navigate(user.role === 'staff' ? '/staff-console' : '/dashboard');
     } catch (err) {
       setError(err.message || 'Login failed. Ensure JSON Server is running on port 3001.');
@@ -33,13 +50,13 @@ export default function LoginPage() {
 
   return (
     <div className="login-page">
+      {/* Left Side: Brand Story, Feature Highlights, and Illustrative Portfolio Preview */}
       <section className="login-story" aria-labelledby="login-story-heading">
         <div className="login-story-top">
           <a className="login-brand" href="/" aria-label="SmartBank home">
             <span className="brand-mark" aria-hidden="true">SB</span>
             <span>SmartBank Portal</span>
           </a>
-          
         </div>
 
         <div className="login-story-content">
@@ -53,6 +70,7 @@ export default function LoginPage() {
             <li>Service requests</li>
           </ul>
 
+          {/* Three badges clarifying that this is an educational demo using fictional data */}
           <div className="login-trust-badges" aria-label="Portal information">
             <span>
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -76,6 +94,7 @@ export default function LoginPage() {
             </span>
           </div>
 
+          {/* Decorative preview card showing a sample account trend line and key figures */}
           <div className="portfolio-preview">
             <div className="portfolio-preview-head">
               <span className="portfolio-preview-title">Sample portfolio snapshot</span>
@@ -111,15 +130,15 @@ export default function LoginPage() {
             </div>
           </div>
         </div>
-
-        
       </section>
 
+      {/* Right Side: Sign-In Form and One-Click Demo Credential Buttons */}
       <section className="login-form-side" aria-label="Sign in">
         <div className="login-card">
           <h2>Welcome back</h2>
           <p className="login-intro">Sign in to continue to Customer Services or Staff Operations.</p>
 
+          {/* Show a red alert banner if the email/password is invalid or empty */}
           <ErrorBanner message={error} />
 
           <form onSubmit={handleSubmit} noValidate>
@@ -152,8 +171,8 @@ export default function LoginPage() {
             </button>
           </form>
 
+          {/* Quick-fill buttons so evaluators can switch between Customer and Staff roles in one click */}
           <div className="login-demo">
-            
             <div className="login-demo-actions">
               <button
                 type="button"
@@ -170,7 +189,6 @@ export default function LoginPage() {
                 Fill staff details
               </button>
             </div>
-            
           </div>
         </div>
       </section>
