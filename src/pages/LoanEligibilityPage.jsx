@@ -10,6 +10,8 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
+import Layout from '../components/Layout';
+import ErrorBanner from '../components/ErrorBanner';
 
 // Annual interest rate assumed for personal loan calculations (10.5% per year)
 const ANNUAL_INTEREST_RATE = 10.5;
@@ -44,9 +46,9 @@ export default function LoanEligibilityPage() {
   /**
    * Standard Banking EMI (Equated Monthly Installment) Formula:
    * EMI = [P x R x (1 + R)^N] / [(1 + R)^N - 1]
-   * - P = Principal (the total loan amount borrowed)
-   * - R = Monthly interest rate (Annual Rate / 12 months / 100)
-   * - N = Total number of monthly payments (tenure in months)
+   *   - P = Principal (the total loan amount borrowed)
+   *   - R = Monthly interest rate (Annual Rate / 12 months / 100)
+   *   - N = Total number of monthly payments (tenure in months)
    */
   const calculateMonthlyEmi = (principal, annualRate, months) => {
     const monthlyRate = annualRate / 12 / 100;
@@ -123,28 +125,26 @@ export default function LoanEligibilityPage() {
   };
 
   return (
-    <div className="page-container">
+    <Layout>
       {/* Page Title and Subtitle */}
-      <header className="page-header">
-        <h1>Loan Eligibility &amp; EMI Estimator</h1>
-        <p>
-          Evaluate indicative personal loan eligibility using SmartBank credit
-          and income rules.
-        </p>
-      </header>
+      <div className="page-header">
+        <div>
+          <h1>Loan Eligibility &amp; EMI Estimator</h1>
+          <p>
+            Evaluate indicative personal loan eligibility using SmartBank credit
+            and income rules.
+          </p>
+        </div>
+      </div>
 
       {/* Show a red alert banner if validation fails or saving throws an error */}
-      {error && (
-        <div className="alert alert-error" role="alert">
-          {error}
-        </div>
-      )}
+      <ErrorBanner message={error} />
 
       {/* Two-column layout: Form inputs on the left, live assessment result on the right */}
-      <div className="grid-two-col">
+      <div className="grid-2">
         {/* Left Card: Customer Financial Inputs */}
         <form className="card" onSubmit={handleSubmit}>
-          <div className="form-group">
+          <div className="form-field">
             <label htmlFor="age">Applicant Age (Years)</label>
             <input
               id="age"
@@ -158,7 +158,7 @@ export default function LoanEligibilityPage() {
             />
           </div>
 
-          <div className="form-group">
+          <div className="form-field">
             <label htmlFor="monthlyIncome">Net Monthly Income (₹)</label>
             <input
               id="monthlyIncome"
@@ -171,7 +171,7 @@ export default function LoanEligibilityPage() {
             />
           </div>
 
-          <div className="form-group">
+          <div className="form-field">
             <label htmlFor="existingEmi">Existing Monthly EMIs (₹)</label>
             <input
               id="existingEmi"
@@ -183,7 +183,7 @@ export default function LoanEligibilityPage() {
             />
           </div>
 
-          <div className="form-group">
+          <div className="form-field">
             <label htmlFor="loanAmount">Requested Loan Amount (₹)</label>
             <input
               id="loanAmount"
@@ -196,7 +196,7 @@ export default function LoanEligibilityPage() {
             />
           </div>
 
-          <div className="form-group">
+          <div className="form-field">
             <label htmlFor="tenureMonths">Repayment Tenure (Months)</label>
             <input
               id="tenureMonths"
@@ -221,36 +221,35 @@ export default function LoanEligibilityPage() {
 
           {/* Before the user submits, show a helpful placeholder prompt */}
           {!result ? (
-            <p className="muted-text">
+            <p className="section-note">
               Fill in your financial details on the left and submit to view
               estimated EMI and eligibility.
             </p>
           ) : (
-            <div className="assessment-summary">
-              {/* Eligibility Status Badge */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginTop: '0.75rem' }}>
+              {/* Eligibility Status Banner */}
               <div
-                className={`status-banner ${
-                  result.eligible ? 'status-approved' : 'status-rejected'
-                }`}
+                className={result.eligible ? 'badge badge-green' : 'badge badge-red'}
+                style={{ padding: '0.75rem 1rem', borderRadius: '8px', display: 'block' }}
               >
                 <strong>
                   {result.eligible
                     ? 'Eligible for Indicative Offer'
                     : 'Not Eligible at Requested Amount'}
                 </strong>
-                <p>{result.reason}</p>
+                <p style={{ margin: '0.35rem 0 0', fontWeight: 400 }}>{result.reason}</p>
               </div>
 
               {/* Key Figures Formatted in Indian Rupees */}
-              <div className="metric-row">
+              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px solid rgba(148, 163, 184, 0.2)' }}>
                 <span>Estimated Monthly EMI</span>
                 <strong>₹{result.estimatedEmi.toLocaleString('en-IN')}</strong>
               </div>
-              <div className="metric-row">
+              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px solid rgba(148, 163, 184, 0.2)' }}>
                 <span>Interest Rate (p.a.)</span>
                 <strong>{result.interestRate}%</strong>
               </div>
-              <div className="metric-row">
+              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.5rem 0' }}>
                 <span>Max Safe EMI Capacity (50% Rule)</span>
                 <strong>₹{result.maxAllowedEmi.toLocaleString('en-IN')}</strong>
               </div>
@@ -258,6 +257,6 @@ export default function LoanEligibilityPage() {
           )}
         </div>
       </div>
-    </div>
+    </Layout>
   );
 }
